@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>爆款雷達</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work：每週一看一次的選題工具，但要有「雷達」的現場感
+   IDEA 一台真的雷達螢幕：每個同業帳號是一個扇區，每篇貼文是一個光點，越爆離中心越遠
+   PICTURE 圓形雷達，同心圓刻度＋爆款線、會轉的掃描光束、帳號名字繞在外圈；你自己的光點是粉紅
+   COLOUR 深墨綠底（白天晚上都一樣），螢光綠是主色，暗綠是次要，粉紅只給「你自己」和「新」
+   TYPE Space Grotesk 數字 + Noto Sans TC 內文
+   LAYOUT 電腦：左邊大雷達，右邊結論＋數字＋本週最該看 3 篇；手機：標題、雷達、數字依序往下 */
+:root{color-scheme:dark;--bg:#03140f;--panel:#072219;--panel2:#0a2b20;--g:#46f2a0;--gd:#2b8f63;--ink:#e3fff1;--soft:#8fbfaa;--line:#174a37;--pink:#ff4f8f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.hero{background:radial-gradient(circle at 30% 45%,#0b3526 0,var(--bg) 62%);border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.fig{position:relative;width:100%;max-width:640px;aspect-ratio:1;margin:0 auto}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px "Noto Sans TC",sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .acc{fill:var(--ink);font-weight:500}
+svg .lab{fill:var(--g);font-weight:700}
+svg .dot{cursor:pointer}
+.sweep{animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sweep{animation:none}}
+.when{color:var(--g);font:500 15px "Space Grotesk","Noto Sans TC",sans-serif;margin:0 0 10px}
+h1{font:900 clamp(28px,3.6vw,42px)/1.15 "Noto Sans TC",sans-serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--g)}
+h2{font:700 24px/1.25 "Noto Sans TC",sans-serif;margin:0 0 6px}
+.sub{color:var(--soft);margin:0;max-width:66ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.stat{border-top:2px solid var(--gd);padding-top:8px}
+.stat b{display:block;font:700 clamp(30px,3.6vw,40px)/1 "Space Grotesk",sans-serif;color:var(--g)}
+.stat span{color:var(--soft);font-size:14px}
+.top3{display:grid;gap:8px}
+.top3 h3{font:700 16px "Noto Sans TC",sans-serif;margin:0 0 2px}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer}
+.pick:hover{border-color:var(--gd)}
+.pick i{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(70,242,160,.18)}
+.pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.pick small{display:block;color:var(--soft);font-size:13px}
+.pick b{font:700 20px "Space Grotesk",sans-serif;color:var(--g);white-space:nowrap}
+.me-line{margin-top:14px;font-size:15px;color:var(--soft)}
+.me-line b{color:var(--pink);font-family:"Space Grotesk",sans-serif}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:12px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
+.chip{font:500 15px "Noto Sans TC",sans-serif;min-height:42px;padding:0 15px;border-radius:21px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);color:var(--bg);border-color:var(--g);font-weight:700}
+.chip:focus-visible,.cp:focus-visible,.pick:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:9px;scroll-margin-top:24px;transition:border-color .2s}
+.card.flash{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink)}
+.head{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}
+.head strong{color:var(--ink);font-size:15px}
+.x{display:flex;gap:22px;align-items:baseline}
+.x div{line-height:1.1}
+.x b{font:700 30px "Space Grotesk",sans-serif}
+.x small{display:block;color:var(--soft);font-size:13px}
+.x .hi b{color:var(--g)}
+.x .lo b{color:#4d7565}
+.cap{margin:0;flex:1;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:12px;border:1px solid var(--line);color:var(--soft)}
+.tag.new{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+.tag.main{border-color:var(--gd);color:var(--g)}
+.foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.foot a{color:var(--g);font-weight:700;min-height:40px;display:inline-flex;align-items:center;text-decoration:none}
+.cp{margin-left:auto;font:14px "Noto Sans TC",sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.alt .card{background:var(--panel2)}
+.mine .card{border-color:#5a2038}
+.mine .x .hi b{color:var(--pink)}
+.empty{color:var(--soft);padding:20px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--soft);font-weight:500}
+td.r,th.r{text-align:right}
+td .meter{display:inline-block;height:6px;border-radius:3px;background:var(--gd);vertical-align:middle;margin-right:8px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.fig{max-width:560px}}
+@media(max-width:600px){.stats{gap:8px}.stat span{font-size:13px}th,td{padding:8px 5px;font-size:13px}td .meter{display:none}}
+</style>
+</head>
+<body>
+<section class="band hero">
+<div class="wrap top">
+<div>
+<div class="fig" id="fig"><svg id="plot" role="img" aria-label="雷達圖：每個同業帳號一個扇區，越爆的貼文離中心越遠"></svg></div>
+<div class="key"><span><i style="background:var(--g)"></i>四大主軸</span><span><i style="background:var(--gd)"></i>其他題目</span><span><i style="border:2px solid var(--pink)"></i>你自己</span><span>點光點跳到那篇</span></div>
+</div>
+<div>
+<p class="when num" id="when"></p>
+<h1 id="title">爆款雷達</h1>
+<p class="sub">越往外圈越爆，圈上的 3x、10x 是超過爆款門檻幾倍。亮綠圈是爆款線：讚 ≥ 平常 2.5 倍，或留言 ≥ 平常 5 倍且至少 30 則。</p>
+<div class="stats" id="stats"></div>
+<div class="top3" id="top3"></div>
+<p class="me-line" id="meline"></p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>本週同業爆款</h2>
+<p class="sub">挑「新」的題目，換成你的數字和角度，套 546 模組。</p>
+<div class="bar" id="filters"></div>
+<div class="grid" id="hot"></div>
+</div>
+</section>
+
+<section class="band alt mine">
+<div class="wrap">
+<h2>你自己這幾篇</h2>
+<p class="sub" id="mesub"></p>
+<div class="grid" id="me" style="margin-top:18px"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>置頂文：同業自己挑的長青爆款</h2>
+<p class="sub">放很久還在置頂，代表一直有人看，題目可以參考。</p>
+<div class="grid" id="pinned" style="margin-top:18px"></div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>各帳號平常的樣子</h2>
+<p class="sub">倍數＝這篇 ÷ 該帳號最近貼文的中位數。沒登入看不到觀看數，所以看讚和留言。</p>
+<div class="scroll" style="margin-top:14px"><table><thead><tr><th>帳號</th><th class="r">粉絲</th><th class="r">讚中位數</th><th class="r">留言中位數</th></tr></thead><tbody id="base"></tbody></table></div>
+<p class="note" id="fail"></p>
+</div>
+</section>
+
+<script id="data" type="application/json">{"date": "2026-12-05", "hot": [{"new": true, "lx": 1.9, "cx": 33.2, "likes": 669, "comments": 797, "acc": "理財館長", "date": "10-05", "kind": "影片", "axes": ["定期定額"], "cap": "底下留言「0050」，我把前30名榜單還有台股我推薦0050的理由傳給你‼️", "url": "https://www.instagram.com/muscle__money/reel/DeHAVURAsoe/"}, {"new": true, "lx": 1.6, "cx": 20.4, "likes": 1040, "comments": 143, "acc": "股海老牛", "date": "12-01", "kind": "圖文", "axes": ["配息"], "cap": "【金融股，能幫你多開一份薪水嗎？】 以每月多領 1 萬股息試算，要準備多少本金？", "url": "https://www.instagram.com/stockoldbull/p/DgbpWuBo5LH/"}, {"new": true, "lx": 5.4, "cx": 20.0, "likes": 1193, "comments": 20, "acc": "少女投資學", "date": "09-02", "kind": "圖文", "axes": ["退休"], "cap": "正式宣布！！我開啟半退休生活了😱 看著朋友退休 我也終於走到這一步🫠 但不是整天", "url": "https://www.instagram.com/lynn.investment/p/DcyNTsYk9Yp/"}, {"new": true, "lx": 2.5, "cx": 16.0, "likes": 715, "comments": 16, "acc": "純純存股", "date": "11-01", "kind": "圖文", "axes": ["定期定額", "配息"], "cap": "10月淨資產3,706萬 與9月淨資產3,895萬相比減少4.85%、月減189", "url": "https://www.instagram.com/chunchunloveyou/p/DfMS9-mEjyJ/"}, {"new": true, "lx": 6.4, "cx": 5.5, "likes": 1192, "comments": 33, "acc": "Ryan爸爸理財誌", "date": "11-04", "kind": "圖文", "axes": ["時事"], "cap": "最近身邊不少朋友跟我說， 只要看盤軟體跳出綠字， 心跳就跟著漏了半拍… 「說好的", "url": "https://www.instagram.com/ryan_savestock/p/DfUg5CXnV77/"}, {"new": true, "lx": 3.3, "cx": 0.0, "likes": 2563, "comments": 0, "acc": "槓桿存股哥", "date": "10-02", "kind": "圖文", "axes": ["配息"], "cap": "第四季開始，0056日前公告配息1.72破記錄！！來看一下以最近公告配息來用高股", "url": "https://www.instagram.com/stockrookie878/p/DeAANUpkvda/"}, {"new": true, "lx": 3.2, "cx": 2.0, "likes": 694, "comments": 2, "acc": "少女投資學", "date": "08-18", "kind": "圖文", "axes": ["定期定額"], "cap": "這幾個月我把一部分資金拿去買市值型ETF！！ 但這次我沒有選大家最熟悉的0050", "url": "https://www.instagram.com/lynn.investment/p/DcLgQMbE8Se/"}, {"new": true, "lx": 3.0, "cx": 4.2, "likes": 1058, "comments": 101, "acc": "理財館長", "date": "10-07", "kind": "圖文", "axes": ["退休"], "cap": "#投資十年就退休 想在45歲退休存到1000萬，每個月要存多少錢才夠？ ⁡ 原本", "url": "https://www.instagram.com/muscle__money/p/DeOKFnrGRUk/"}, {"new": true, "lx": 2.6, "cx": 0.5, "likes": 348, "comments": 1, "acc": "稀飯", "date": "12-03", "kind": "圖文", "axes": ["配息"], "cap": "超過 182 萬人持有的（00878）國泰永續高股息，這次換股採「3 進 2 出", "url": "https://www.instagram.com/steven.is.me_/p/DgfZuGdE5sX/"}, {"new": true, "lx": 1.0, "cx": 21.8, "likes": 363, "comments": 522, "acc": "理財館長", "date": "10-14", "kind": "影片", "axes": [], "cap": "留言「借券」拿精選QA還有優惠開戶‼️ 1.借券有什麼申請限制？ 2.該設定多少", "url": "https://www.instagram.com/muscle__money/reel/DegUWKrgwr6/"}, {"new": true, "lx": 3.9, "cx": 5.0, "likes": 858, "comments": 5, "acc": "少女投資學", "date": "09-07", "kind": "圖文", "axes": [], "cap": "2026重大決定 我要大買金融股！！💰💰 主要原因是 我已經有不少 AI 科技股", "url": "https://www.instagram.com/lynn.investment/p/Dc_D-2eky9G/"}, {"new": true, "lx": 3.4, "cx": 5.5, "likes": 634, "comments": 33, "acc": "Ryan爸爸理財誌", "date": "11-19", "kind": "圖文", "axes": [], "cap": "台股這陣子跌勢不停。 這陣子帳戶數字天天往下掉， 光緯創這檔股票， 獲利從三百多", "url": "https://www.instagram.com/ryan_savestock/p/Df7I4ENna_K/"}, {"new": true, "lx": 0.3, "cx": 5.6, "likes": 200, "comments": 39, "acc": "股海老牛", "date": "11-03", "kind": "圖文", "axes": [], "cap": "【台美AI股買滿手，夠分散嗎？】 台股權值股、美股科技巨頭，再加幾檔AI、半導體", "url": "https://www.instagram.com/stockoldbull/p/DfTmhk7jTPO/"}], "pinned": [{"new": true, "lx": 38.9, "cx": 287.0, "likes": 11000, "comments": 287, "acc": "純純存股", "date": "05-29", "kind": "圖文", "axes": [], "cap": "原本預期再6年才能存到3000萬 沒想到在今年提前達成 算是一個小里程碑 我的家", "url": "https://www.instagram.com/chunchunloveyou/p/DY6uOO0Eux-/"}, {"new": true, "lx": 30.9, "cx": 90.0, "likes": 8749, "comments": 90, "acc": "純純存股", "date": "09-16", "kind": "圖文", "axes": [], "cap": "最近一直有朋朋問我ETF 今天就來跟大家分享什麼是ETF 📍什麼是ETF？ ET", "url": "https://www.instagram.com/chunchunloveyou/p/CxP7MmGyZ7n/"}, {"new": true, "lx": 29.6, "cx": 1084.0, "likes": 8387, "comments": 1084, "acc": "純純存股", "date": "09-07", "kind": "圖文", "axes": ["定期定額"], "cap": "大家有沒有想過月存5000也可以變成千萬資產？ 來來來，算給你看 📍Case 1", "url": "https://www.instagram.com/chunchunloveyou/p/Cw4vAkcy6LF/"}, {"new": false, "lx": 0.4, "cx": 0.0, "likes": 319, "comments": 0, "acc": "槓桿存股哥", "date": "07-23", "kind": "圖文", "axes": [], "cap": "「借貸存股懶人包」為原「借貸套利懶人包」的重製版本，我將舊版的文字做去蕪存菁的改", "url": "https://www.instagram.com/stockrookie878/p/DbIoisnyM77/"}, {"new": false, "lx": 0.4, "cx": 0.0, "likes": 339, "comments": 0, "acc": "槓桿存股哥", "date": "12-08", "kind": "圖文", "axes": [], "cap": "不要將你的社群、提款卡的帳號密碼給任何人，不要聽他人指示操作ATM跟網路銀行，有", "url": "https://www.instagram.com/stockrookie878/p/DR_x04VEtwl/"}, {"new": true, "lx": 25.5, "cx": 23.8, "likes": 4722, "comments": 143, "acc": "Ryan爸爸理財誌", "date": "06-13", "kind": "圖文", "axes": [], "cap": "年領130萬的一天， 其實跟你沒有太大差別， 除了我可能比你更自律， 但別小看這", "url": "https://www.instagram.com/ryan_savestock/p/DK3KrMLz_GT/"}, {"new": true, "lx": 13.1, "cx": 495.7, "likes": 2430, "comments": 2974, "acc": "Ryan爸爸理財誌", "date": "03-02", "kind": "圖文", "axes": [], "cap": "ETF網站查詢介紹 現在ETF種類實在太多， 有時候看新聞也不知道適不適合自己，", "url": "https://www.instagram.com/ryan_savestock/p/C4DZJIgyQBv/"}, {"new": true, "lx": 15.4, "cx": 18.8, "likes": 2845, "comments": 113, "acc": "Ryan爸爸理財誌", "date": "01-22", "kind": "圖文", "axes": [], "cap": "四十歲的人生領悟 R爸今年就要滿四十歲了， 回首這些年來走過的路， 縱有高山低谷", "url": "https://www.instagram.com/ryan_savestock/p/C2Z0iLlxgmP/"}, {"new": true, "lx": 9.8, "cx": 20.0, "likes": 2155, "comments": 20, "acc": "少女投資學", "date": "03-10", "kind": "圖文", "axes": ["定期定額", "配息"], "cap": "【2026年ETF加薪配息懶人包】 ⚠️P.3 是0056 不是0050打錯字了", "url": "https://www.instagram.com/lynn.investment/p/DVtBhZ6kQsM/"}, {"new": false, "lx": 1.4, "cx": 8.0, "likes": 186, "comments": 16, "acc": "稀飯", "date": "12-27", "kind": "圖文", "axes": [], "cap": "哈囉👋🏻你今天要不要來點稀飯套餐呢？我是稀飯🍚 ⚠️ 最近詐騙稀飯又…又…又出沒", "url": "https://www.instagram.com/steven.is.me_/p/DEFSe3fTR68/"}, {"new": true, "lx": 3.2, "cx": 2.0, "likes": 438, "comments": 4, "acc": "稀飯", "date": "12-18", "kind": "圖文", "axes": ["配息"], "cap": "哈囉👋🏻你今天要不要來點稀飯套餐呢？我是稀飯🍚 月配息ETF的投資人最近心情猶如", "url": "https://www.instagram.com/steven.is.me_/p/DDuAx0FzCXR/"}, {"new": true, "lx": 2.1, "cx": 40.0, "likes": 291, "comments": 80, "acc": "稀飯", "date": "04-02", "kind": "圖文", "axes": ["配息"], "cap": "☞ 想開群益證券、想質押，留言「+1」、收藏起來，並看到最後，超實用！ 哈囉👋🏻", "url": "https://www.instagram.com/steven.is.me_/p/C5QiEP4BMlP/"}], "me": [{"new": true, "lx": 98.9, "cx": 1083.0, "likes": 3511, "comments": 1083, "acc": "瑞斯（自己）", "date": "12-02", "kind": "影片", "axes": ["傳承"], "cap": "👉 留言「傳承」，有追蹤我的，我私訊傳 2027 遺產贈與新制懶人包給你✨ 明年", "url": "https://www.instagram.com/ares_0324/reel/DgeWhMHx4Ef/"}, {"new": true, "lx": 17.2, "cx": 64.0, "likes": 610, "comments": 64, "acc": "瑞斯（自己）", "date": "11-24", "kind": "影片", "axes": [], "cap": "月薪 4 萬存不到錢，不是你賺太少，是薪水的使用順序錯了👇 ❌ 先花，月底剩多少", "url": "https://www.instagram.com/ares_0324/reel/DgeOJJazZLk/"}, {"new": false, "lx": 0.0, "cx": 0.0, "likes": 0, "comments": 0, "acc": "瑞斯（自己）", "date": "12-01", "kind": "影片", "axes": ["定期定額"], "cap": "同樣每月存 5,000，差在幾歲開始⏳ 📍 25 歲開始 → 約 996 萬 📍", "url": "https://www.instagram.com/ares_0324/reel/DgeOKC7z6JK/"}, {"new": true, "lx": 3.8, "cx": 10.0, "likes": 134, "comments": 10, "acc": "瑞斯（自己）", "date": "11-30", "kind": "影片", "axes": ["配息"], "cap": "00878 要存多少張，才能每個月加薪 1 萬？📍先收藏 👉 每月 3,000：", "url": "https://www.instagram.com/ares_0324/reel/Dgg0FM6zUEk/"}, {"new": false, "lx": 0.3, "cx": 0.0, "likes": 12, "comments": 0, "acc": "瑞斯（自己）", "date": "12-02", "kind": "圖文", "axes": ["配息"], "cap": "👉 留言「加薪」，我私訊幫你算：你想月領多少、要多少本金、幾年存到 每月多領 1", "url": "https://www.instagram.com/ares_0324/p/DgeJVweEYw8/"}, {"new": true, "lx": 0.8, "cx": 45.0, "likes": 30, "comments": 45, "acc": "瑞斯（自己）", "date": "11-30", "kind": "影片", "axes": [], "cap": "你買的股票，到底靠誰賺錢？🤔 我做了一個免費網站：台美產業地圖 🗺️ 📍 台股前", "url": "https://www.instagram.com/ares_0324/reel/DgW8-c1xwT4/"}, {"new": false, "lx": 1.2, "cx": 2.0, "likes": 41, "comments": 2, "acc": "瑞斯（自己）", "date": "12-01", "kind": "影片", "axes": ["退休"], "cap": "謝謝你，巴菲特（1930–2026）🕯️ 如果他 65 歲就退休，你可能根本不會", "url": "https://www.instagram.com/ares_0324/reel/DgcCmubxJMz/"}, {"new": false, "lx": 0.4, "cx": 0.0, "likes": 13, "comments": 0, "acc": "瑞斯（自己）", "date": "11-24", "kind": "影片", "axes": [], "cap": "協助客戶做投資理財，這 3 句話我絕對不會跟你說👇 1️⃣「保證獲利」── 投資", "url": "https://www.instagram.com/ares_0324/reel/Dggy7uWzmFf/"}, {"new": false, "lx": 0.4, "cx": 0.0, "likes": 13, "comments": 0, "acc": "瑞斯（自己）", "date": "12-02", "kind": "圖文", "axes": [], "cap": "當你對生活感到失望， 就把期待放回自己身上。 失望不是結束 只是提醒你，該把力氣", "url": "https://www.instagram.com/ares_0324/p/Dgcuqcix94u/"}, {"new": true, "lx": 3.9, "cx": 9.0, "likes": 140, "comments": 9, "acc": "瑞斯（自己）", "date": "11-24", "kind": "影片", "axes": [], "cap": "有一筆錢，怕買在高點，所以分批慢慢投？ 長期來看，你可能少賺好幾十w 😱 📌 1", "url": "https://www.instagram.com/ares_0324/reel/DgMMokrzIqM/"}, {"new": false, "lx": 1.9, "cx": 0.0, "likes": 69, "comments": 0, "acc": "瑞斯（自己）", "date": "12-01", "kind": "圖文", "axes": [], "cap": "「時間老人總是贏家，不過，他一直對我相當慷慨。」 「股神」華倫・巴菲特於美國時間", "url": "https://www.instagram.com/ares_0324/p/DgbfBTAEft3/"}, {"new": false, "lx": 0.6, "cx": 0.0, "likes": 22, "comments": 0, "acc": "瑞斯（自己）", "date": "11-26", "kind": "影片", "axes": [], "cap": "AI 是泡沫嗎？每一次泡沫，都在篩選更好的公司 🫧 📍 蓋廠：美國五大雲端今年砸", "url": "https://www.instagram.com/ares_0324/reel/DgOz9LbRvwt/"}], "base": [{"name": "瑞斯（自己）", "acc": "ares_0324", "fol": "4", "ml": "36", "mc": "1"}, {"name": "純純存股", "acc": "chunchunloveyou", "fol": "115K", "ml": "283", "mc": "1"}, {"name": "股海老牛", "acc": "stockoldbull", "fol": "196K", "ml": "660", "mc": "7"}, {"name": "理財館長", "acc": "muscle__money", "fol": "92K", "ml": "354", "mc": "24"}, {"name": "槓桿存股哥", "acc": "stockrookie878", "fol": "92K", "ml": "776", "mc": "1"}, {"name": "Ryan爸爸理財誌", "acc": "ryan_savestock", "fol": "60K", "ml": "185", "mc": "6"}, {"name": "少女投資學", "acc": "lynn.investment", "fol": "35K", "ml": "220", "mc": "1"}, {"name": "稀飯", "acc": "steven.is.me_", "fol": "35K", "ml": "136", "mc": "2"}], "me_med": "中位數 36 讚、1 留言", "fail": ""}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent.replace('/*DATA*/', '') || 'null') || {date:'', hot:[], pinned:[], me:[], base:[]};
+const MAIN = ['定期定額','配息','房子','傳承'];
+const AX = ['全部','定期定額','配息','房子','傳承','退休','時事'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n.toLocaleString('en-US');
+const $ = id => document.getElementById(id);
+const isMain = p => p.axes.some(a => MAIN.includes(a));
+const score = p => Math.max(p.lx / 2.5, p.cx / 5);
+const big = p => p.lx / 2.5 >= p.cx / 5 ? ['讚', p.lx] : ['留言', p.cx];
+const clean = s => s.replace(/^[^\p{L}\p{N}【「]+/u, '');
+D.hot.forEach((p, i) => p.id = 'h' + i);
+D.me.forEach((p, i) => { p.id = 'm' + i; p.self = true; });
+D.pinned.forEach((p, i) => p.id = 'p' + i);
+
+const newN = D.hot.filter(p => p.new).length;
+const mainHot = D.hot.filter(isMain).sort((a, b) => score(b) - score(a));
+const meTop = [...D.me].sort((a, b) => score(b) - score(a))[0];
+$('when').textContent = `${D.date} 掃描 ${D.base.length} 個帳號`;
+$('title').innerHTML = D.hot.length ? `同業這週有 <em>${D.hot.length} 篇</em>爆款，<em>${mainHot.length} 篇</em>是你的四大主軸` : '這週雷達很安靜，沒有新爆款';
+$('stats').innerHTML = [[D.hot.length, '篇同業爆款'], [newN, '篇第一次抓到'], [mainHot.length, '篇四大主軸']]
+  .map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
+$('top3').innerHTML = mainHot.length ? '<h3>本週最該看的 3 篇</h3>' + mainHot.slice(0, 3).map(p => {
+  const [k, v] = big(p);
+  return `<button class="pick" data-jump="${p.id}"><i></i><span>${esc(clean(p.cap))}<small>${esc(p.acc)}・${esc(p.axes.join('、'))}</small></span><b>${k} ${v}x</b></button>`;
+}).join('') : '';
+if (meTop) { const [k, v] = big(meTop); $('meline').innerHTML = `你自己最遠的光點：${esc(meTop.axes[0] || meTop.kind)}那篇，${k}是你平常的 <b>${v} 倍</b>，比所有同業都遠。`; }
+
+const card = p => {
+  const tags = [p.new ? '<span class="tag new">新</span>' : '', p.kind ? `<span class="tag">${esc(p.kind)}</span>` : '',
+    ...p.axes.map(a => `<span class="tag${MAIN.includes(a) ? ' main' : ''}">${esc(a)}</span>`)].join('');
+  return `<article class="card" id="${p.id}">
+<div class="head"><strong>${esc(p.acc)}</strong><span class="num">${esc(p.date)}</span></div>
+<div class="x"><div class="${p.lx >= 2.5 ? 'hi' : 'lo'}"><b class="num">${p.lx}x</b><small>讚 ${fmt(p.likes)}</small></div><div class="${p.cx >= 5 ? 'hi' : 'lo'}"><b class="num">${p.cx}x</b><small>留言 ${fmt(p.comments)}</small></div></div>
+<div class="tags">${tags}</div>
+<p class="cap">${esc(p.cap) || '（無內文）'}</p>
+<div class="foot">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">看原文 ↗</a>` : ''}${p.self ? '' : `<button class="cp" data-id="${p.id}">複製成題目</button>`}</div>
+</article>`;
+};
+
+let ax = '全部', onlyNew = false;
+try { ax = localStorage.getItem('radar-ax') || '全部'; onlyNew = localStorage.getItem('radar-new') === '1'; } catch (e) {}
+if (!AX.includes(ax)) ax = '全部';
+const drawFilters = () => {
+  $('filters').innerHTML = AX.map(a => `<button class="chip" data-ax="${a}" aria-pressed="${a === ax}">${a}${a === '全部' ? '' : ` ${D.hot.filter(p => p.axes.includes(a)).length}`}</button>`).join('') +
+    `<button class="chip" id="onlynew" aria-pressed="${onlyNew}">只看新的</button>`;
+};
+const drawHot = () => {
+  const list = D.hot.filter(p => (ax === '全部' || p.axes.includes(ax)) && (!onlyNew || p.new));
+  $('hot').innerHTML = list.length ? list.map(card).join('') : '<p class="empty">這個主軸這次沒有爆款，換一個看看。</p>';
+};
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'onlynew') onlyNew = !onlyNew; else ax = b.dataset.ax;
+  try { localStorage.setItem('radar-ax', ax); localStorage.setItem('radar-new', onlyNew ? '1' : '0'); } catch (e) {}
+  drawFilters(); drawHot();
+});
+drawFilters(); drawHot();
+$('me').innerHTML = D.me.map(card).join('');
+$('mesub').textContent = `你平常：${D.me_med || ''}。拿來跟同業比，看哪種題目在你這裡也會爆。`;
+$('pinned').innerHTML = D.pinned.map(card).join('');
+const maxL = Math.max(...D.base.map(b => +String(b.ml).replace(/,/g, '') || 0), 1);
+$('base').innerHTML = D.base.map(b => { const ml = +String(b.ml).replace(/,/g, '') || 0;
+  return `<tr><td>${esc(b.name)} <span style="color:var(--soft)">@${esc(b.acc)}</span></td><td class="r num">${esc(b.fol)}</td><td class="r num"><span class="meter" style="width:${Math.round(ml / maxL * 80)}px"></span>${esc(b.ml)}</td><td class="r num">${esc(b.mc)}</td></tr>`; }).join('');
+if (D.fail) $('fail').textContent = '⚠️ ' + D.fail;
+
+const all = [...D.hot, ...D.pinned, ...D.me];
+const jump = id => {
+  if (id[0] === 'h' && !$(id)) { ax = '全部'; onlyNew = false; drawFilters(); drawHot(); }
+  const el = $(id); if (!el) return;
+  el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+  el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1800);
+};
+document.addEventListener('click', async e => {
+  const j = e.target.closest('[data-jump]'); if (j) { jump(j.dataset.jump); return; }
+  const b = e.target.closest('.cp'); if (!b) return;
+  const p = all.find(q => q.id === b.dataset.id); if (!p) return;
+  try { await navigator.clipboard.writeText(`${p.acc}｜${p.cap}｜讚 ${p.lx}x、留言 ${p.cx}x｜${p.url}`); b.textContent = '已複製'; } catch (err) { b.textContent = '沒辦法複製'; }
+  setTimeout(() => b.textContent = '複製成題目', 1600);
+});
+
+const s = $('plot');
+const accs = D.base.map(b => b.name);
+const pts = [...D.hot, ...D.me].filter(p => accs.includes(p.acc));
+const draw = () => {
+  const W = s.clientWidth; if (!W) return;
+  const nar = W < 460, pad = nar ? 58 : 84, cx = W / 2, cy = W / 2, R = W / 2 - pad;
+  const lo = Math.log10(0.15), hi = Math.log10(Math.max(2, ...pts.map(score)) * 1.25);
+  const rr = v => R * (Math.log10(Math.max(v, 0.15)) - lo) / (hi - lo);
+  const P = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const n = accs.length, wedge = 2 * Math.PI / n, start = -Math.PI / 2;
+  let g = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#0d3f2c"/><stop offset="1" stop-color="#04180f"/></radialGradient></defs>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#glow)" stroke="var(--gd)" stroke-width="1.5"/>`;
+  [0.3, 3, 10, 30, 100, 300].filter(v => rr(v) < R - 4 && rr(v) > 6).forEach(v => {
+    g += `<circle cx="${cx}" cy="${cy}" r="${rr(v)}" fill="none" stroke="var(--line)" stroke-dasharray="2 5"/>`;
+    if (v >= 3) g += `<text x="${cx}" y="${cy - rr(v) + 4}" text-anchor="middle" style="font-size:12px">${v}x</text>`;
+  });
+  for (let i = 0; i < n; i++) { const [x, y] = P(R, start + i * wedge); g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`; }
+  const sw = 14, step = (Math.PI / 3) / sw;
+  let sweep = '';
+  for (let k = 0; k < sw; k++) {
+    const a1 = -k * step - step, a2 = -k * step, [x1, y1] = P(R, a1), [x2, y2] = P(R, a2);
+    sweep += `<path d="M${cx},${cy}L${x1},${y1}A${R},${R} 0 0 1 ${x2},${y2}Z" fill="#46f2a0" opacity="${(0.2 * (1 - k / sw)).toFixed(3)}"/>`;
+  }
+  const [ex, ey] = P(R, 0);
+  g += `<g class="sweep" style="transform-origin:${cx}px ${cy}px">${sweep}<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="#46f2a0" stroke-width="1.5" opacity=".7"/></g>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${rr(1)}" fill="none" stroke="var(--g)" stroke-width="2"/>`;
+  g += `<text x="${cx}" y="${cy - rr(1) + 4}" text-anchor="middle" class="lab" style="font-size:12px">爆款線</text>`;
+  accs.forEach((name, i) => {
+    const mid = start + (i + 0.5) * wedge, [x, y] = P(R + 12, mid), c = Math.cos(mid);
+    const anchor = Math.abs(c) < 0.3 ? 'middle' : c > 0 ? 'start' : 'end';
+    const dy = Math.sin(mid) > 0.3 ? 14 : Math.sin(mid) < -0.3 ? -4 : 5;
+    const lbl = nar ? name.replace('（自己）', '').slice(0, 5) : name;
+    g += `<text class="acc" x="${x}" y="${y + dy}" text-anchor="${anchor}"${name.includes('自己') ? ' style="fill:var(--pink)"' : ''}>${esc(lbl)}</text>`;
+  });
+  const placed = [];
+  accs.forEach((name, i) => {
+    const mine = pts.filter(p => p.acc === name), k = mine.length;
+    mine.forEach((p, j) => {
+      const a = start + i * wedge + wedge * (0.18 + 0.64 * (k === 1 ? 0.5 : j / (k - 1)));
+      const [x, y] = P(rr(score(p)), a);
+      p._x = x; p._y = y;
+      const c = p.self ? 'var(--pink)' : isMain(p) ? 'var(--g)' : 'var(--gd)';
+      g += `<g class="dot" data-jump="${p.id}"><circle cx="${x}" cy="${y}" r="13" fill="${c}" opacity=".16"/><circle cx="${x}" cy="${y}" r="${p.self ? 5 : 6}" fill="${p.self ? 'var(--bg)' : c}" stroke="${c}" stroke-width="${p.self ? 2.5 : 0}"/><title>${esc(p.acc)}｜讚 ${p.lx}x、留言 ${p.cx}x｜${esc(clean(p.cap).slice(0, 30))}</title></g>`;
+      placed.push(p);
+    });
+  });
+  const labs = [...mainHot.slice(0, nar ? 2 : 3), meTop].filter(Boolean);
+  labs.forEach(p => {
+    if (p._x == null) return;
+    const right = p._x < cx + R * 0.35, [k, v] = big(p);
+    g += `<text class="lab" x="${right ? p._x + 12 : p._x - 12}" y="${p._y + (p.self ? 20 : 4)}" text-anchor="${right ? 'start' : 'end'}"${p.self ? ' style="fill:var(--pink)"' : ''}>${k} ${v}x</text>`;
+  });
+  s.innerHTML = g;
+};
+const ro = new ResizeObserver(draw); ro.observe(s);
+}
+</script>
+</body>
+</html>
